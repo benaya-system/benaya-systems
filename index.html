@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benaya Systems</title>
+<meta name="description" content="Benaya Systems é uma empresa de desenvolvimento de software sob medida para escolas e empresas de pequeno porte, com clientes no Brasil, nos Estados Unidos e no Canadá.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  /* Compromisso deliberado com branco/azul, independente do tema do sistema. */
+  :root{
+    --paper:#ffffff;
+    --surface:#ffffff;
+    --surface-2:#f4f8fd;
+    --ink:#0c1c33;
+    --ink-soft:#3c5075;
+    --ink-faint:#8496b3;
+    --line:#e4ebf6;
+    --brand:#0e3f8f;
+    --brand-2:#0a2c66;
+    --accent:#1596d6;
+    --accent-ink:#052033;
+    --accent-soft:#e8f6fd;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--accent-soft);color:var(--accent-ink)}
+  h1,h2,h3{font-family:'Sora',system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;text-wrap:balance;margin:0}
+  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+  a{color:inherit}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+
+  [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.16,.8,.3,1),transform .8s cubic-bezier(.16,.8,.3,1)}
+  [data-reveal].is-visible{opacity:1;transform:translateY(0)}
+
+  /* ---- nav ---- */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px}
+  .brand-mark{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px}
+  .brand-mark .glyph{width:38px;height:auto;display:block}
+  .brand-mark .glyph img{display:block;width:100%;height:auto}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  nav a.cta{font-family:'IBM Plex Mono';font-size:12px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:9px 18px;text-decoration:none;transition:border-color .18s,background .18s,transform .18s;white-space:nowrap}
+  nav a.cta:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
+
+  .lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang-switch button{font-family:'IBM Plex Mono';font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;border:0;background:transparent;color:var(--ink-faint);padding:8px 12px;cursor:pointer;transition:background .18s,color .18s}
+  .lang-switch button:hover{color:var(--brand)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent-soft);color:var(--brand);font-weight:600}
+  @media(max-width:560px){
+    nav{flex-wrap:wrap}
+    nav a.cta{font-size:11px;padding:8px 14px}
+  }
+
+  /* ---- hero ---- */
+  header.hero{position:relative;padding:56px 0 100px;overflow:hidden}
+  #hero-canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%}
+  .hero-inner{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .hero-logo{width:min(220px,42vw);height:auto;margin:0 0 36px;animation:float 7s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .eyebrow{font-family:'IBM Plex Mono';font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--brand);background:var(--accent-soft);border-radius:999px;padding:7px 16px;margin-bottom:26px;display:inline-block}
+  h1.thesis{font-size:clamp(32px,5.6vw,56px);line-height:1.08;max-width:19ch}
+  h1.thesis .accent-word{background:linear-gradient(100deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lede{font-size:clamp(16.5px,1.7vw,19px);color:var(--ink-soft);max-width:58ch;margin:24px 0 0;line-height:1.65}
+  .hero-markets{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+  .market-chip{font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 15px}
+
+  /* ---- section shell ---- */
+  section{padding:60px 0;border-top:1px solid var(--line)}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px}
+  .section-num{font-family:'IBM Plex Mono';font-size:13px;color:var(--accent);font-weight:600}
+  h2{font-size:clamp(24px,3vw,32px)}
+
+  /* ---- about ---- */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+  @media(max-width:720px){.about-grid{grid-template-columns:1fr}}
+  .about-grid p{font-size:16.5px;color:var(--ink-soft);margin:0 0 18px}
+  .about-grid strong{color:var(--ink);font-weight:600}
+  .partner-note{border-left:2px solid var(--brand);padding-left:22px}
+  .partner-note .tag{font-family:'IBM Plex Mono';font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);display:block;margin-bottom:10px}
+  .partner-note h4{font-size:19px;margin:0 0 8px;font-family:'Sora',system-ui,sans-serif}
+  .partner-note p{margin:0;font-size:13.5px;color:var(--ink-faint);line-height:1.6}
+
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+  @media(max-width:640px){.stat-row{grid-template-columns:1fr}}
+  .stat{border-top:2px solid var(--brand);padding-top:14px}
+  .stat .num{font-family:'Sora';font-size:36px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+  .stat .label{font-size:12.5px;color:var(--ink-faint);margin-top:4px}
+
+  /* ---- services ---- */
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.service-grid{grid-template-columns:1fr}}
+  .service{border:1px solid var(--line);border-radius:18px;padding:26px 24px;background:var(--surface);transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+  .service:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 28px rgba(12,28,51,.07)}
+  .service .idx{font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.1em;color:var(--accent);display:block;margin-bottom:14px}
+  .service h3{font-size:19px;margin-bottom:10px}
+  .service p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.62}
+
+  /* ---- product / próximos passos ---- */
+  .product-card{background:linear-gradient(155deg,var(--brand-2),var(--brand));color:#eef4fd;border-radius:24px;padding:clamp(30px,5vw,54px);position:relative;overflow:hidden;isolation:isolate;transition:transform .3s ease,box-shadow .3s ease}
+  .product-card:hover{transform:translateY(-4px)}
+  .product-card canvas{position:absolute;inset:0;z-index:-1;opacity:.7}
+  .product-eyebrow{font-family:'IBM Plex Mono';font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:16px}
+  .product-card h3{font-size:clamp(26px,4vw,38px);color:#fff;max-width:18ch;margin-bottom:14px}
+  .product-card p{font-size:15.5px;color:#c3d6f2;max-width:58ch;line-height:1.6;margin:0 0 26px}
+  .product-link{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;font-size:14px;padding:12px 22px;border-radius:11px;transition:transform .18s,box-shadow .18s}
+  .product-link:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(21,150,214,.35)}
+
+  /* ---- footer ---- */
+  footer{padding:52px 0 60px}
+  .footer-grid{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  footer .brand-mark .glyph{width:26px}
+  footer p.tagline{margin:6px 0 0;font-size:13px;color:var(--ink-faint);max-width:46ch}
+  footer .credit{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-faint)}
+  footer .credit img{width:22px;height:auto;display:block}
+  footer .credit a{font-weight:600;color:var(--brand);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:1px;transition:color .18s}
+  footer .credit a:hover{color:var(--accent)}
+  @media(max-width:560px){.footer-grid{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="brand-mark"><span class="glyph"><img src="assets/benaya-icon.png" alt=""></span>Benaya Systems</div>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="cta" href="mailto:contato@benayasystems.com"
+         data-pt="Fale conosco ↗" data-en="Get in touch ↗">Fale conosco ↗</a>
+    </div>
+  </nav>
+</div>
+
+<header class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="wrap hero-inner">
+    <img class="hero-logo" src="assets/benaya-logo.png" alt="Benaya Systems" data-reveal>
+    <span class="eyebrow" data-reveal
+          data-pt="Desenvolvimento de software sob medida"
+          data-en="Custom software development">Desenvolvimento de software sob medida</span>
+    <h1 class="thesis" data-reveal
+        data-pt='Software que a sua operação usa <span class="accent-word">todos os dias</span>.'
+        data-en='Software your team actually uses <span class="accent-word">every single day</span>.'>Software que a sua operação usa <span class="accent-word">todos os dias</span>.</h1>
+    <p class="lede" data-reveal
+       data-pt="A Benaya Systems é uma empresa de desenvolvimento de software para escolas e empresas de pequeno porte. Projetamos, construímos e mantemos sistemas sob medida para instituições no Brasil, nos Estados Unidos e no Canadá."
+       data-en="Benaya Systems is a software development company for schools and small businesses. We design, build and maintain custom systems for organizations in Brazil, the United States and Canada.">A Benaya Systems é uma empresa de desenvolvimento de software para escolas e empresas de pequeno porte. Projetamos, construímos e mantemos sistemas sob medida para instituições no Brasil, nos Estados Unidos e no Canadá.</p>
+    <div class="hero-markets" data-reveal>
+      <span class="market-chip">Brasil</span>
+      <span class="market-chip" data-pt="Estados Unidos" data-en="United States">Estados Unidos</span>
+      <span class="market-chip" data-pt="Canadá" data-en="Canada">Canadá</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">01</span><h2 data-pt="Quem somos" data-en="Who we are">Quem somos</h2></div>
+    <div class="about-grid">
+      <div data-reveal>
+        <p data-pt="A <strong>Benaya Systems</strong> desenvolve software sob medida para dois públicos que costumam ser mal atendidos pelo mercado: <strong>escolas</strong> e <strong>empresas de pequeno porte</strong>. São organizações que precisam de sistema de verdade, mas não podem carregar a complexidade — nem o custo — de uma plataforma corporativa genérica."
+           data-en="<strong>Benaya Systems</strong> builds custom software for two audiences the market tends to underserve: <strong>schools</strong> and <strong>small businesses</strong>. These are organizations that need real systems, but cannot carry the complexity — or the cost — of a generic enterprise platform.">A <strong>Benaya Systems</strong> desenvolve software sob medida para dois públicos que costumam ser mal atendidos pelo mercado: <strong>escolas</strong> e <strong>empresas de pequeno porte</strong>. São organizações que precisam de sistema de verdade, mas não podem carregar a complexidade — nem o custo — de uma plataforma corporativa genérica.</p>
+        <p data-pt="O compromisso é simples: cada sistema entregue precisa <strong>funcionar todos os dias, sem exigir treinamento longo, sem travar na hora que mais importa</strong>. Confiabilidade antes de novidade."
+           data-en="Our commitment is simple: every system we deliver has to <strong>work every day, without long training, without failing at the moment it matters most</strong>. Reliability before novelty.">O compromisso é simples: cada sistema entregue precisa <strong>funcionar todos os dias, sem exigir treinamento longo, sem travar na hora que mais importa</strong>. Confiabilidade antes de novidade.</p>
+        <div class="stat-row">
+          <div class="stat" data-reveal><div class="num" data-count="3">0</div><div class="label" data-pt="Países atendidos" data-en="Countries served">Países atendidos</div></div>
+          <div class="stat" data-reveal><div class="num" data-count="2">0</div><div class="label" data-pt="Frentes: escolas e empresas" data-en="Focus areas: schools and business">Frentes: escolas e empresas</div></div>
+          <div class="stat" data-reveal><div class="num" data-count="100">0</div><div class="label" data-pt="% software sob medida" data-en="% custom-built software">% software sob medida</div></div>
+        </div>
+      </div>
+      <div class="partner-note" data-reveal>
+        <span class="tag" data-pt="Como trabalhamos" data-en="How we work">Como trabalhamos</span>
+        <h4 data-pt="Do problema real ao sistema em produção" data-en="From the real problem to production">Do problema real ao sistema em produção</h4>
+        <p data-pt="Começamos observando a rotina de quem vai usar o sistema — não um caderno de requisitos abstrato. Entregamos em ciclos curtos, colocamos em produção cedo e ajustamos com o cliente dentro do uso real."
+           data-en="We start by observing the routine of the people who will use the system — not an abstract requirements document. We deliver in short cycles, go to production early, and refine alongside the client in real use.">Começamos observando a rotina de quem vai usar o sistema — não um caderno de requisitos abstrato. Entregamos em ciclos curtos, colocamos em produção cedo e ajustamos com o cliente dentro do uso real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">02</span><h2 data-pt="O que fazemos" data-en="What we do">O que fazemos</h2></div>
+    <div class="service-grid">
+      <div class="service" data-reveal>
+        <span class="idx">01</span>
+        <h3 data-pt="Sistemas para escolas" data-en="Software for schools">Sistemas para escolas</h3>
+        <p data-pt="Gestão acadêmica, acompanhamento pedagógico e rotinas administrativas. Ferramentas desenhadas para a realidade de secretaria, coordenação e sala de aula."
+           data-en="Academic management, student progress tracking and administrative routines. Tools designed for the day-to-day reality of the front office, coordination and the classroom.">Gestão acadêmica, acompanhamento pedagógico e rotinas administrativas. Ferramentas desenhadas para a realidade de secretaria, coordenação e sala de aula.</p>
+      </div>
+      <div class="service" data-reveal>
+        <span class="idx">02</span>
+        <h3 data-pt="Software para pequenas empresas" data-en="Software for small businesses">Software para pequenas empresas</h3>
+        <p data-pt="Controle operacional, relatórios e automação do que hoje é feito na mão ou em planilhas soltas. Sistemas enxutos, feitos para o tamanho do negócio."
+           data-en="Operational control, reporting and automation of what is done by hand or in scattered spreadsheets today. Lean systems, sized for the business they serve.">Controle operacional, relatórios e automação do que hoje é feito na mão ou em planilhas soltas. Sistemas enxutos, feitos para o tamanho do negócio.</p>
+      </div>
+      <div class="service" data-reveal>
+        <span class="idx">03</span>
+        <h3 data-pt="Manutenção e evolução" data-en="Maintenance and evolution">Manutenção e evolução</h3>
+        <p data-pt="Hospedagem, suporte e melhoria contínua depois da entrega. O sistema continua acompanhado — não é entregue e abandonado."
+           data-en="Hosting, support and continuous improvement after delivery. The system stays looked after — it is not shipped and abandoned.">Hospedagem, suporte e melhoria contínua depois da entrega. O sistema continua acompanhado — não é entregue e abandonado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">03</span><h2 data-pt="Trabalhe com a gente" data-en="Work with us">Trabalhe com a gente</h2></div>
+    <div class="product-card" data-reveal>
+      <canvas id="product-canvas"></canvas>
+      <span class="product-eyebrow" data-pt="Projetos" data-en="Projects">Projetos</span>
+      <h3 data-pt="Nossa galeria de projetos chega em breve." data-en="Our project gallery is coming soon.">Nossa galeria de projetos chega em breve.</h3>
+      <p data-pt="Estamos preparando a apresentação pública dos sistemas que desenvolvemos. Enquanto isso, se a sua escola ou empresa tem um processo que ainda depende de papel, planilha ou improviso, fale com a gente — conversamos sobre o problema antes de falar de software."
+         data-en="We are preparing the public showcase of the systems we build. In the meantime, if your school or company still runs a process on paper, spreadsheets or improvisation, get in touch — we discuss the problem before we discuss software.">Estamos preparando a apresentação pública dos sistemas que desenvolvemos. Enquanto isso, se a sua escola ou empresa tem um processo que ainda depende de papel, planilha ou improviso, fale com a gente — conversamos sobre o problema antes de falar de software.</p>
+      <a class="product-link" href="mailto:contato@benayasystems.com"
+         data-pt="contato@benayasystems.com →" data-en="contato@benayasystems.com →">contato@benayasystems.com →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-mark"><span class="glyph"><img src="assets/benaya-icon.png" alt=""></span>Benaya Systems</div>
+        <p class="tagline" data-pt="Desenvolvimento de software para escolas e empresas de pequeno porte. Brasil · Estados Unidos · Canadá."
+           data-en="Software development for schools and small businesses. Brazil · United States · Canada.">Desenvolvimento de software para escolas e empresas de pequeno porte. Brasil · Estados Unidos · Canadá.</p>
+      </div>
+      <div class="credit">
+        <img src="assets/benaya-icon.png" alt="">
+        <span data-pt='© <span class="year"></span> Benaya Systems · <a href="mailto:contato@benayasystems.com">contato@benayasystems.com</a>'
+              data-en='© <span class="year"></span> Benaya Systems · <a href="mailto:contato@benayasystems.com">contato@benayasystems.com</a>'>© <span class="year"></span> Benaya Systems · <a href="mailto:contato@benayasystems.com">contato@benayasystems.com</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- i18n ---------- */
+  var META = {
+    pt: {
+      htmlLang: 'pt-BR',
+      title: 'Benaya Systems — Desenvolvimento de software para escolas e empresas',
+      desc: 'Benaya Systems é uma empresa de desenvolvimento de software sob medida para escolas e empresas de pequeno porte, com clientes no Brasil, nos Estados Unidos e no Canadá.'
+    },
+    en: {
+      htmlLang: 'en',
+      title: 'Benaya Systems — Software development for schools and small businesses',
+      desc: 'Benaya Systems is a custom software development company for schools and small businesses, serving clients in Brazil, the United States and Canada.'
+    }
+  };
+
+  function stampYear(){
+    var y = String(new Date().getFullYear());
+    document.querySelectorAll('.year').forEach(function(el){ el.textContent = y; });
+  }
+
+  function applyLang(lang){
+    if (lang !== 'pt' && lang !== 'en') lang = 'pt';
+    document.querySelectorAll('[data-' + lang + ']').forEach(function(el){
+      el.innerHTML = el.getAttribute('data-' + lang);
+    });
+    var m = META[lang];
+    document.documentElement.setAttribute('lang', m.htmlLang);
+    document.title = m.title;
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', m.desc);
+    document.querySelectorAll('.lang-switch button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    stampYear();
+    try { localStorage.setItem('benaya-lang', lang); } catch (e) {}
+  }
+
+  var initial = null;
+  try { initial = localStorage.getItem('benaya-lang'); } catch (e) {}
+  if (initial !== 'pt' && initial !== 'en') {
+    var nav0 = (navigator.language || 'pt').toLowerCase();
+    initial = nav0.indexOf('pt') === 0 ? 'pt' : 'en';
+  }
+  applyLang(initial);
+
+  document.querySelectorAll('.lang-switch button').forEach(function(b){
+    b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); });
+  });
+
+  /* ---------- reveal ---------- */
+  var targets = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e, i){
+        if (e.isIntersecting) {
+          setTimeout(function(){ e.target.classList.add('is-visible'); }, i * 70);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: .12 });
+    targets.forEach(function(t){ io.observe(t); });
+  } else {
+    targets.forEach(function(t){ t.classList.add('is-visible'); });
+  }
+
+  /* ---------- counters ---------- */
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduced) { el.textContent = target; return; }
+    var started = false;
+    var run = function(){
+      if (started) return;
+      started = true;
+      var start = null, duration = 1000;
+      function step(ts){
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / duration, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries, obs){
+        entries.forEach(function(e){ if (e.isIntersecting) { run(); obs.disconnect(); } });
+      }, { threshold: .5 }).observe(el);
+    } else { run(); }
+  });
+
+  /* ---------- background network ---------- */
+  function networkCanvas(canvas, opts){
+    if (reduced || !canvas) return;
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w, h, points;
+
+    function resize(){
+      w = canvas.parentElement.clientWidth;
+      h = canvas.parentElement.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.max(20, Math.floor((w * h) / opts.density));
+      points = [];
+      for (var i = 0; i < count; i++) {
+        points.push({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - .5) * opts.speed, vy: (Math.random() - .5) * opts.speed
+        });
+      }
+    }
+    function tick(){
+      ctx.clearRect(0, 0, w, h);
+      points.forEach(function(p){
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+      });
+      for (var i = 0; i < points.length; i++) {
+        for (var j = i + 1; j < points.length; j++) {
+          var dx = points[i].x - points[j].x, dy = points[i].y - points[j].y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < opts.linkDist) {
+            ctx.strokeStyle = opts.line.replace('ALPHA', (1 - dist / opts.linkDist) * opts.lineAlpha);
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(points[i].x, points[i].y); ctx.lineTo(points[j].x, points[j].y); ctx.stroke();
+          }
+        }
+      }
+      points.forEach(function(p){
+        ctx.fillStyle = opts.dot;
+        ctx.beginPath(); ctx.arc(p.x, p.y, opts.dotSize, 0, Math.PI * 2); ctx.fill();
+      });
+      requestAnimationFrame(tick);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    requestAnimationFrame(tick);
+  }
+
+  networkCanvas(document.getElementById('hero-canvas'), {
+    density: 6500, speed: .22, linkDist: 150, lineAlpha: .5,
+    line: 'rgba(21,150,214,ALPHA)', dot: 'rgba(14,63,143,.65)', dotSize: 2
+  });
+  networkCanvas(document.getElementById('product-canvas'), {
+    density: 8000, speed: .18, linkDist: 120, lineAlpha: .4,
+    line: 'rgba(255,255,255,ALPHA)', dot: 'rgba(255,255,255,.6)', dotSize: 1.6
+  });
+})();
+</script>
+
+</body>
+</html>
